@@ -382,6 +382,9 @@ async fn run_server_mode() {
         raw_udp_port: args.raw_udp_port,
         rigctl_port: args.rigctl_port,
         native_port: args.console_port,
+        // Not wired to Ctrl-C / SIGTERM: this radio declares no CW
+        // control, so there is nothing to restore on exit (ADR 0023).
+        ..Default::default()
     };
 
     if let Err(e) = server::run(session, config).await {
@@ -426,6 +429,9 @@ async fn run_server_mode() {
         raw_udp_port: args.raw_udp_port,
         rigctl_port: args.rigctl_port,
         native_port: args.console_port,
+        // Not wired to Ctrl-C / SIGTERM: this radio declares no CW
+        // control, so there is nothing to restore on exit (ADR 0023).
+        ..Default::default()
     };
 
     if let Err(e) = server::run(session, config) {

@@ -314,6 +314,8 @@ pub const FT991A: RadioCapabilities = RadioCapabilities {
     // this radio gets no waterfall, and saying so beats leaving a console
     // to discover it.
     signal: SignalSupport::None,
+    // No CW over CAT declared yet (radio-cat-rs ADR 0023).
+    cw: None,
 };
 
 #[cfg(test)]
