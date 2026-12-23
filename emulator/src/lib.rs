@@ -14,6 +14,8 @@
 
 pub mod emulator;
 pub mod io;
+pub mod jack;
+pub mod key;
 pub mod logger;
 pub mod port;
 pub mod pty;

@@ -45,6 +45,22 @@ pub enum LogEvent<'a> {
         field: &'a str,
         value: &'a str,
     },
+    /// An edge on a KEY jack contact (`tip` or `ring`). `t_ms` is the
+    /// input's own monotonic time; `prev_ms` is how long the previous state
+    /// lasted.
+    Key {
+        ts: u64,
+        contact: &'a str,
+        down: bool,
+        t_ms: f64,
+        prev_ms: Option<f64>,
+    },
+    /// The radio's keyer keyed (`down`) or released the transmitter, on the
+    /// input's time line. Only logged while the keyer is on; with it off
+    /// the transmitter follows the tip's `key` events.
+    KeyTx { ts: u64, down: bool, t_ms: f64 },
+    /// Something about the KEY jack worth a person's attention.
+    KeyNotice { ts: u64, text: String },
 }
 
 /// Returns the current time as milliseconds since the Unix epoch.
