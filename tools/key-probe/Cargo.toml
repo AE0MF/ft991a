@@ -1,0 +1,28 @@
+[package]
+name = "key-probe"
+description = "Bench tool: timestamps a key line on an nRF52840 Pro Micro and reports the edges over USB serial"
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+# Firmware for a different target: its own workspace, so the radio
+# workspace's host builds never pick it up.
+[workspace]
+
+[dependencies]
+embassy-nrf = { version = "0.11", features = ["nrf52840", "time-driver-rtc1", "gpiote", "time"] }
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
+embassy-time = "0.5"
+embassy-usb = "0.6"
+embassy-sync = "0.8"
+embassy-futures = "0.1"
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7"
+static_cell = "2"
+
+[profile.release]
+debug = 2
+lto = true
+opt-level = "s"
+codegen-units = 1

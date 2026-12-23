@@ -314,6 +314,9 @@ pub const FT991A: RadioCapabilities = RadioCapabilities {
     // this radio gets no waterfall, and saying so beats leaving a console
     // to discover it.
     signal: SignalSupport::None,
+    // CW capability not described for this radio yet (keying is via the
+    // KEY jack or RTS/DTR, not CAT).
+    cw: None,
 };
 
 #[cfg(test)]

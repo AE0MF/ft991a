@@ -13,6 +13,7 @@
 // limitations under the License.
 
 use emulator::emulator::Emulator;
+use emulator::key;
 use emulator::logger::BackgroundLogger;
 use emulator::port::{self, PortMode};
 
@@ -39,6 +40,14 @@ fn main() {
         }
         lf
     };
+
+    // KEY input: a key probe (--key-port <device>) if given, else the CTS
+    // line, which is on by default with a physical port.
+    let key_probe: Option<String> = args
+        .iter()
+        .position(|a| a == "--key-port")
+        .and_then(|i| args.get(i + 1).cloned());
+    let key_cts = key_probe.is_none() && !args.iter().any(|a| a == "--no-key-cts");
 
     // Determine port mode from --port argument.
     let mode = port::parse_port_arg(args.into_iter());
@@ -68,7 +77,46 @@ fn main() {
         (_, None) => String::new(),
     };
 
+    // Clone the port for the KEY sampler before the emulator takes it.
+    let key_port = match (&mode, key_cts) {
+        (PortMode::Physical(_), true) => match serial_port.try_clone() {
+            Ok(p) => Some(p),
+            Err(err) => {
+                eprintln!("KEY input disabled: cannot clone port: {err}");
+                None
+            }
+        },
+        _ => None,
+    };
+
     let mut emu = Emulator::from_port(serial_port, slave_path);
+
+    if let Some(path) = &key_probe {
+        match key::spawn_probe_monitor(path) {
+            Ok((initial, rx)) => {
+                println!(
+                    "KEY input from key probe {path}: tip {}, ring {}",
+                    closed(initial.tip),
+                    closed(initial.ring)
+                );
+                emu.set_key_input(rx, initial);
+            }
+            Err(err) => eprintln!("KEY input disabled: key probe {path}: {err}"),
+        }
+    }
+
+    if let Some(p) = key_port {
+        match key::spawn_cts_monitor(p) {
+            Ok((initial, rx)) => {
+                println!(
+                    "KEY input on CTS (tip; to GND = key down), now {}",
+                    closed(initial.tip)
+                );
+                emu.set_key_input(rx, initial);
+            }
+            Err(err) => eprintln!("KEY input disabled: cannot read CTS: {err}"),
+        }
+    }
 
     // Set up Ctrl-C handler for graceful shutdown.
     ctrlc::set_handler(|| {
@@ -103,5 +151,13 @@ fn main() {
     if let Err(err) = result {
         eprintln!("Emulator error: {err}");
         std::process::exit(1);
+    }
+}
+
+fn closed(down: bool) -> &'static str {
+    if down {
+        "closed"
+    } else {
+        "open"
     }
 }
