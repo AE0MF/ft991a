@@ -62,10 +62,12 @@ where
         // footswitch keying. Both are transmitting as far as a console is
         // concerned, and a console that showed RX while the operator held
         // the mic would be worse than one that showed nothing.
-        let transmitting = matches!(
-            self.0.get_tx_state().await,
-            Ok(radio::TxState::CatKeyed | radio::TxState::RadioKeyedNonCat)
-        );
+        //
+        // Only a clean `TX0` is "receiving". A read that fails or comes
+        // back garbled says nothing about the key, and a client that
+        // refuses changes while the radio transmits must not be told it is
+        // safe to make one: unknown is reported as transmitting.
+        let transmitting = !matches!(self.0.get_tx_state().await, Ok(radio::TxState::Off));
 
         // `select` 0-1 are the VFOs; 2 and up are memory and QMB. A
         // channel number is only meaningful in the first case, and
@@ -148,5 +150,40 @@ where
             | Command::DisarmCw => return Err("no CW control on this radio yet".to_string()),
         };
         result.map_err(|e| e.to_string())
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod tests {
+    use super::*;
+    use cat_transport_core::test_support::{Exchange, ScriptedCatSession};
+
+    /// `state()` with the `TX;` answer given; every other read answers as
+    /// a radio on 20 m USB, VFO-A transmitting (`IF` laid out as in
+    /// `rigctl_radio`'s tests, CAT reference p.16).
+    async fn transmitting_with(tx_answer: &str) -> bool {
+        let session = ScriptedCatSession::with_script(vec![
+            Exchange::new("IF;", "IF000014074000+000000200000;"),
+            Exchange::new("SM0;", "SM0050;"),
+            Exchange::new("TX;", tx_answer),
+            Exchange::new("FT;", "FT0;"),
+        ]);
+        let mut radio = ConsoleFt991a(radio::Ft991a::new(session));
+        radio
+            .state()
+            .await
+            .expect("the rest of the state reads")
+            .transmitting
+    }
+
+    #[monoio::test(driver = "legacy")]
+    async fn only_a_clean_tx0_reads_as_receiving() {
+        assert!(!transmitting_with("TX0;").await);
+        assert!(transmitting_with("TX1;").await);
+        assert!(transmitting_with("TX2;").await);
+        // A byte lost on the line, or an answer that never came.
+        assert!(transmitting_with("T0;").await);
+        assert!(transmitting_with("TX9;").await);
+        assert!(transmitting_with("").await);
     }
 }
