@@ -1795,7 +1795,7 @@ of the CAT port being exclusively bound to whichever app has it open.
 
 The user initially believed a "server mode" already existed (in this repo
 or `ts570d`) and just needed "a new port binding." Investigated both
-repos plus `radio-cat-rs` directly (`~/src/github.com/kf0uwv/radio-cat-rs`)
+repos plus `radio-cat-rs` directly (a sibling checkout, `../radio-cat-rs`)
 and found:
 - **No server/network mode is wired into any application binary anywhere**
   — not in `ft991a`, not in `ts570d`. `ts570d`'s own ADR 0005 is a
