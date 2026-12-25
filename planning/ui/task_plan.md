@@ -108,7 +108,7 @@ the plan's prose closely — both `#[async_trait(?Send)]`-annotated,
 re-exported from `radio::{Ft991aExtras, CwKeying}` (`radio/src/lib.rs`).
 `ts570d/ui/src/control.rs` read in full for the `CommandGroup`/`GroupMenu`/
 `CommandKind` structural reference (it lives at
-`/home/mattfranklin/src/github.com/kf0uwv/ts570d`, a sibling checkout, NOT
+`../ts570d`, a sibling checkout, NOT
 nested inside this repo — the architect plan's relative-path phrasing was
 initially ambiguous about this, resolved by `find`).
 

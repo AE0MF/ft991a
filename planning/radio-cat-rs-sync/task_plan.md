@@ -9,7 +9,7 @@ deliverables. See the caller's task list (reproduced below) for exact
 acceptance criteria; not re-deriving it here.
 
 ## Constraints
-- Work only in `/home/mattfranklin/src/github.com/kf0uwv/ft991a`.
+- Work only in this repository (`ft991a`).
 - Commit locally, frequently, well-scoped. NEVER push, tag, or `gh release
   create`.
 - Never write to `ts570d` or `radio-cat-rs` (read-only reference).

@@ -841,7 +841,7 @@ FS ED EU EK DN UP`)
   commands, wire-format columns, and any master-table clues" before
   guessing from the heading, checked `ts570d`'s Kenwood TS-570D CAT
   protocol directly (a sibling repo at
-  `/home/mattfranklin/src/github.com/kf0uwv/ts570d`, present in this
+  `../ts570d`, present in this
   sandbox): it defines **wire-identical** `UP`/`DN` commands
   (`ts570d/radio/src/ts570d_radio.rs`: `definition!(Up, "UP", "Frequency
   Up", NONE, NONE, ACTION)`, `definition!(Dn, "DN", "Frequency Down",

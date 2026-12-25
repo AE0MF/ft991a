@@ -809,7 +809,7 @@ Since the wire formats are byte-identical zero-width Action triggers
 (same disambiguation problem as batch 1's `VM`/`AM`), resolved by
 checking the sibling `ts570d` repo's own Kenwood CAT implementation
 directly (present in this sandbox at
-`/home/mattfranklin/src/github.com/kf0uwv/ts570d`): it has
+`../ts570d`): it has
 **wire-identical** `UP`/`DN` commands implemented as
 `ts570d::Radio::mic_up`/`mic_down`, stepping `vfo_a_hz` by a fixed 100 Hz
 per press. This independent, different-manufacturer corroboration

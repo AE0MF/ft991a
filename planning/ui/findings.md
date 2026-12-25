@@ -5,7 +5,7 @@
 ## Wave 4 Task 2 — grouped-menu skeleton
 
 - `ts570d` is a **sibling checkout**
-  (`/home/mattfranklin/src/github.com/kf0uwv/ts570d`), not nested inside
+  (`../ts570d`), not nested inside
   this repo — `find` confirms no `ts570d/` directory exists under this
   repo's own tree. The architect plan's relative-path phrasing for
   `ts570d/ui/src/control.rs` reads naturally either way; worth flagging so a
