@@ -5794,13 +5794,13 @@ mod tests {
 
     #[test]
     fn test_write_keyer_memory_valid_channel_and_message_accepted() {
-        let mut state = text_input(InputAction::WriteKeyerMemory, "3:CQ CQ DE KF0UWV");
+        let mut state = text_input(InputAction::WriteKeyerMemory, "3:CQ CQ DE KF0QRB");
         let result = handle_key(key(KeyCode::Enter), &mut state, &display());
         assert_eq!(
             result,
             KeyResult::Execute(ExecuteAction::WriteKeyerMemory(
                 3,
-                "CQ CQ DE KF0UWV".to_string()
+                "CQ CQ DE KF0QRB".to_string()
             ))
         );
     }
@@ -9101,19 +9101,19 @@ mod tests {
     fn test_diag_callsign_prompt_trims_and_carries_callsign() {
         let mut state = ControlState::TextInput {
             prompt: "Callsign for CW test (blank to skip):".to_string(),
-            buffer: "  W1AW  ".to_string(),
+            buffer: "  W1QRA  ".to_string(),
             error: None,
             action: InputAction::DiagCwCallsign,
         };
         let result = handle_key(key(KeyCode::Enter), &mut state, &display());
-        assert_eq!(result, KeyResult::RunDiagnostics(Some("W1AW".to_string())));
+        assert_eq!(result, KeyResult::RunDiagnostics(Some("W1QRA".to_string())));
     }
 
     #[test]
     fn test_diag_callsign_prompt_esc_cancels_to_menu() {
         let mut state = ControlState::TextInput {
             prompt: "Callsign for CW test (blank to skip):".to_string(),
-            buffer: "W1AW".to_string(),
+            buffer: "W1QRA".to_string(),
             error: None,
             action: InputAction::DiagCwCallsign,
         };

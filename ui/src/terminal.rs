@@ -3586,7 +3586,7 @@ mod tests {
     #[monoio::test(driver = "legacy", timer_enabled = true)]
     async fn test_diag_ky_step_attempts_playback_when_callsign_supplied() {
         let mut radio = MockRadio::ok();
-        let summary = run_diagnostics_task(&mut radio, Some("W1AW".to_string()), |_| {}).await;
+        let summary = run_diagnostics_task(&mut radio, Some("W1QRA".to_string()), |_| {}).await;
         let ky = summary
             .outcomes
             .iter()
